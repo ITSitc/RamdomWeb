@@ -11,6 +11,9 @@
   const presetWinner = get("preset-winner");
   const fileInput = get("file");
   const status = get("status");
+  const winnerModal = get("winner-modal");
+  const winnerModalName = get("winner-modal-name");
+  const winnerOk = get("winner-ok");
   const storageKey = "vong-quay-may-man-v1";
   const admin = location.hash === "#quan-ly";
   const tau = 2 * Math.PI;
@@ -374,6 +377,21 @@
     return items[winningIndex];
   }
 
+  function showWinnerPopup(name) {
+    winnerModalName.textContent = name;
+    winnerModal.hidden = false;
+    winnerOk.focus();
+  }
+
+  function closeWinnerPopup() {
+    winnerModal.hidden = true;
+  }
+
+  winnerOk.addEventListener("click", closeWinnerPopup);
+  window.addEventListener("keydown", (event) => {
+    if (!winnerModal.hidden && event.key === "Escape") closeWinnerPopup();
+  });
+
   function celebrate() {
     if (reducedMotion.matches) return;
     const confetti = get("confetti");
@@ -511,6 +529,7 @@
       setResult(entry);
       renderParticipants(distributionAtSpin, entry.personId);
       celebrate();
+      showWinnerPopup(entry.name);
       update(false);
     }, duration + 45);
   });

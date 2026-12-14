@@ -103,8 +103,16 @@ canvas{position:absolute;width:calc(100% - 22px);height:calc(100% - 22px);border
 .partner-logos img.logo-wide{height:30px;max-width:180px}
 .partner-logos img.logo-tall{height:54px}
 .partner-logos img.logo-blend{mix-blend-mode:multiply;filter:none}
-.confetti{position:fixed;pointer-events:none;z-index:4;inset:0;overflow:hidden}
+.confetti{position:fixed;pointer-events:none;z-index:12;inset:0;overflow:hidden}
 .confetti span{position:absolute;top:-20px;width:8px;height:13px;animation:fall 1.9s cubic-bezier(.21,.51,.61,.99) both}
+.winner-modal{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:20px;background:#2a0412b8;backdrop-filter:blur(5px)}
+.winner-dialog{width:min(100%,460px);padding:30px 28px 26px;text-align:center;border-radius:24px;border:2px solid #ffd875;background:radial-gradient(ellipse at 50% 0%,#fffdf5,#fff1cf 68%,#ffe09c);box-shadow:0 0 0 4px #74102480,0 24px 60px #260310c0;animation:popIn .26s cubic-bezier(.18,.89,.32,1.18) both}
+.winner-badge{display:inline-grid;place-items:center;width:54px;height:54px;margin:0 auto 10px;border-radius:50%;border:2px solid #ffe8a8;background:radial-gradient(circle at 38% 26%,#fff2b3,#ffc34f 63%,#bb5419);color:#8f1027;font-size:1.75rem;box-shadow:0 4px 14px #6310244d}
+.winner-label{margin:0;color:#8e2a39;font-size:.9rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.winner-name{margin:10px 0 22px;font:700 clamp(1.85rem,4.8vw,2.75rem)/1.18 "Times New Roman",serif;color:#7a0c20;overflow-wrap:anywhere}
+.winner-ok{min-width:150px;min-height:44px;padding:9px 28px;border:1px solid #9c142b;border-radius:999px;background:linear-gradient(#c81d38,#961028);color:#fff6e1;font-size:1rem;font-weight:800;box-shadow:0 4px 0 #66091b,0 8px 18px #57091f59}
+.winner-ok:hover{background:linear-gradient(#d7213e,#a5122c)}
+@keyframes popIn{from{opacity:0;transform:scale(.86) translateY(10px)}to{opacity:1;transform:none}}
 @keyframes fall{to{transform:translate(var(--drift),105vh) rotate(540deg);opacity:.1}}
 @media(min-width:801px){
   body.is-public{overflow:hidden}
@@ -208,6 +216,14 @@ canvas{position:absolute;width:calc(100% - 22px);height:calc(100% - 22px);border
     </aside>
   </div>
 </main>
+<div class="winner-modal" id="winner-modal" role="dialog" aria-modal="true" aria-labelledby="winner-modal-label" hidden>
+  <div class="winner-dialog">
+    <div class="winner-badge" aria-hidden="true">✦</div>
+    <p class="winner-label" id="winner-modal-label">Chúc mừng người trúng giải</p>
+    <p class="winner-name" id="winner-modal-name"></p>
+    <button type="button" id="winner-ok" class="winner-ok">OK</button>
+  </div>
+</div>
 <div class="confetti" id="confetti" aria-hidden="true"></div>
 <!-- XLSX_LIBRARY -->
 <!-- APP_SCRIPT -->
