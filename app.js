@@ -515,6 +515,7 @@
     }, duration + 45);
   });
 
+  document.body.classList.toggle("is-public", !admin);
   get("admin-page").hidden = !admin;
   get("admin-title").hidden = !admin;
   get("public-page").hidden = admin;

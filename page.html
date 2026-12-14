@@ -106,6 +106,25 @@ canvas{position:absolute;width:calc(100% - 22px);height:calc(100% - 22px);border
 .confetti{position:fixed;pointer-events:none;z-index:4;inset:0;overflow:hidden}
 .confetti span{position:absolute;top:-20px;width:8px;height:13px;animation:fall 1.9s cubic-bezier(.21,.51,.61,.99) both}
 @keyframes fall{to{transform:translate(var(--drift),105vh) rotate(540deg);opacity:.1}}
+@media(min-width:801px){
+  body.is-public{overflow:hidden}
+  body.is-public .stage{height:100svh;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding:0 24px 14px}
+  body.is-public .hero{flex:0 0 auto;width:100%;padding:12px 110px 8px}
+  body.is-public .hero h1{font-size:clamp(2.1rem,min(4.6vw,6.2vh),3.75rem);margin:2px 0 4px}
+  body.is-public .lantern{top:24px;scale:.86}
+  body.is-public #public-page{flex:1 1 auto;min-height:0;width:100%;max-width:1100px;margin:0 auto;grid-template-rows:auto minmax(0,1fr);gap:12px 18px;align-items:stretch}
+  body.is-public .partner-logos{padding:13px 48px 9px;gap:10px 32px;margin:0 auto}
+  body.is-public .partner-logos img{height:36px;max-width:155px}
+  body.is-public .partner-logos img.logo-wide{height:25px;max-width:165px}
+  body.is-public .partner-logos img.logo-tall{height:44px}
+  body.is-public .stage-card{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;padding:14px 20px 12px}
+  body.is-public .wheel{width:min(100%,480px,max(220px,calc(100svh - 360px)));margin:4px auto 10px}
+  body.is-public .spin{min-height:42px;padding:7px 22px}
+  body.is-public .result{margin:8px auto 0;min-height:52px}
+  body.is-public .result strong{font-size:clamp(1.45rem,min(3.5vw,4.2vh),2.25rem);margin:2px 0 0}
+  body.is-public #public-page>aside.card{display:flex;flex-direction:column;min-height:0;max-height:100%;padding:18px 20px}
+  body.is-public .participant-list{flex:1 1 auto;min-height:0;max-height:none}
+}
 @media(max-width:800px){.layout{max-width:570px}.presentation{grid-template-columns:minmax(0,1fr)}.hero{padding-inline:65px}.lantern{scale:.76}.lantern.left{left:5px}.lantern.right{right:5px}}
 @media(max-width:600px){.partner-logos{border-radius:28px 28px 12px 12px;padding:14px 18px 12px;gap:10px 20px}}
 @media(max-width:430px){.stage{padding-inline:12px}.hero{padding:32px 36px 20px}.hero h1{font-size:2.48rem}.lantern{scale:.57;top:24px}.lantern.left{left:-18px}.lantern.right{right:-18px}.card{padding:16px}.row{grid-template-columns:minmax(0,1fr) 78px 26px;gap:5px;padding-inline:7px}.remove{width:26px}.draw-settings{grid-template-columns:minmax(0,1fr)}.partner-logos{gap:10px 16px;padding:12px 14px}.partner-logos img{height:34px;max-width:130px}.partner-logos img.logo-wide{height:24px;max-width:140px}.partner-logos img.logo-tall{height:42px}}
