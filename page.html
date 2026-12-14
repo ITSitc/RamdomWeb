@@ -18,7 +18,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 .stage::before{content:"";position:absolute;z-index:-2;inset:0 0 auto;height:610px;pointer-events:none;background:repeating-conic-gradient(from 257deg at 50% 0,transparent 0deg 11deg,#ffc66515 13deg 17deg,transparent 20deg 27deg);mask-image:linear-gradient(#000,transparent)}
 .curtain{position:absolute;z-index:-1;top:-106px;width:47%;height:193px;border-radius:50%;border-bottom:3px solid #eaa748;background:repeating-radial-gradient(ellipse at 50% 30%,#5e061b 0%,#aa0e21 8%,#ed312d 11%,#95071b 15%);box-shadow:0 7px 22px #4600138c;pointer-events:none}
 .curtain.left{left:-8%;transform:rotate(-10deg)}.curtain.right{right:-8%;transform:rotate(10deg)}
-.hero{position:relative;text-align:center;padding:38px 116px 33px;max-width:1120px;margin:auto;color:#ffe5ab}
+.hero{position:relative;text-align:center;padding:34px 116px 22px;max-width:1120px;margin:auto;color:#ffe5ab}
 .hero h1{font-family:"Times New Roman",serif;font-size:clamp(2.55rem,6.5vw,5.0rem);letter-spacing:-.035em;line-height:1.03;margin:8px 0 12px;color:#ffe6a4;text-shadow:0 2px #9b4313,0 5px 0 #68101a,0 9px 24px #59010d}
 .hero h1 span{white-space:nowrap}
 .hero p{font-weight:600;color:#fff2d7;margin:0;font-size:clamp(.91rem,2vw,1.06rem)}
@@ -96,11 +96,15 @@ canvas{position:absolute;width:calc(100% - 22px);height:calc(100% - 22px);border
 .draw-settings label{display:grid;gap:5px;font-weight:700;align-content:start}
 .draw-settings input,.draw-settings select{width:100%;min-width:0;border:1px solid #e7c795;border-radius:7px;background:#fffefa;color:var(--ink);padding:7px 8px;min-height:38px}
 .settings-help{margin-top:6px}
+.partner-logos{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 36px;padding:12px 24px;background:#fff;border:1px solid #ffdb87;border-radius:18px;box-shadow:0 0 0 3px #7410244c,0 10px 28px #540b2866}
+.partner-logos img{display:block;height:44px;width:auto;max-width:175px;object-fit:contain}
+.partner-logos img.logo-wide{height:32px;max-width:185px}
+.partner-logos img.logo-tall{height:52px}
 .confetti{position:fixed;pointer-events:none;z-index:4;inset:0;overflow:hidden}
 .confetti span{position:absolute;top:-20px;width:8px;height:13px;animation:fall 1.9s cubic-bezier(.21,.51,.61,.99) both}
 @keyframes fall{to{transform:translate(var(--drift),105vh) rotate(540deg);opacity:.1}}
 @media(max-width:800px){.layout{max-width:570px}.presentation{grid-template-columns:minmax(0,1fr)}.hero{padding-inline:65px}.lantern{scale:.76}.lantern.left{left:5px}.lantern.right{right:5px}}
-@media(max-width:430px){.stage{padding-inline:12px}.hero{padding:32px 36px 25px}.hero h1{font-size:2.48rem}.lantern{scale:.57;top:24px}.lantern.left{left:-18px}.lantern.right{right:-18px}.card{padding:16px}.row{grid-template-columns:minmax(0,1fr) 78px 26px;gap:5px;padding-inline:7px}.remove{width:26px}.draw-settings{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:430px){.stage{padding-inline:12px}.hero{padding:32px 36px 20px}.hero h1{font-size:2.48rem}.lantern{scale:.57;top:24px}.lantern.left{left:-18px}.lantern.right{right:-18px}.card{padding:16px}.row{grid-template-columns:minmax(0,1fr) 78px 26px;gap:5px;padding-inline:7px}.remove{width:26px}.draw-settings{grid-template-columns:minmax(0,1fr)}.partner-logos{gap:10px 18px;padding:10px 14px}.partner-logos img{height:34px;max-width:130px}.partner-logos img.logo-wide{height:24px;max-width:140px}.partner-logos img.logo-tall{height:40px}}
 @media(prefers-reduced-motion:reduce){.confetti{display:none}}
 </style>
 </head>
@@ -157,6 +161,12 @@ canvas{position:absolute;width:calc(100% - 22px);height:calc(100% - 22px);border
     </details>
   </div>
   <div id="public-page" class="layout presentation" hidden>
+    <div class="partner-logos" aria-label="Đơn vị đồng hành">
+      <img src="<!-- LOGO_SITC -->" alt="SITC" class="logo-wide">
+      <img src="<!-- LOGO_SNP -->" alt="Saigon Newport" class="logo-tall">
+      <img src="<!-- LOGO_GN -->" alt="GN">
+      <img src="<!-- LOGO_TINNGHIA -->" alt="Tin Nghia Logistics">
+    </div>
     <section class="card stage-card" aria-labelledby="public-title">
       <div class="wheel" aria-hidden="true">
         <canvas id="wheel" width="720" height="720"></canvas>
