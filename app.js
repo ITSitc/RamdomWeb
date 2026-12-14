@@ -476,7 +476,9 @@
     renderParticipants(distributionAtSpin);
     result.textContent = "Đang quay…";
     spinner.textContent = "Đang quay…";
-    const target = (360 - (winner.start + winner.end) * 180) % 360;
+    const sliceOffset = 0.12 + Math.random() * 0.76;
+    const stopAngle = (winner.start + (winner.end - winner.start) * sliceOffset) * 360;
+    const target = ((360 - stopAngle) % 360 + 360) % 360;
     const distance = (target - rotation % 360 + 360) % 360;
     const travel = shortSpin && distance > 180 ? distance - 360 : distance;
     wheel.style.transition = "none";
