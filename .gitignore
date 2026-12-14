@@ -1,0 +1,6 @@
+.openai/
+dist/
+Vong-quay-may-man.html
+node_modules/
+.DS_Store
+Thumbs.db

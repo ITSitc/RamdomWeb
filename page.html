@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#940b1d">
+<title>Vòng quay may mắn</title>
+<style>
+:root{color-scheme:light;--maroon:#751222;--ink:#4e1b24;--muted:#784c48;--gold:#ffd87d;--line:#ebc388;--cream:#fff7e7;--red:#bd172f;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 2%,#fa4f24 0,transparent 42%),radial-gradient(ellipse at 82% 75%,#a5236f 0,transparent 48%),linear-gradient(150deg,#870c1b,#a00b28 55%,#541035);color:var(--ink);min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #2864ad;outline-offset:3px}
+[hidden]{display:none!important}
+.stage{overflow:hidden;position:relative;isolation:isolate;min-height:100vh;padding:0 26px 46px}
+.stage::before{content:"";position:absolute;z-index:-2;inset:0 0 auto;height:610px;pointer-events:none;background:repeating-conic-gradient(from 257deg at 50% 0,transparent 0deg 11deg,#ffc66515 13deg 17deg,transparent 20deg 27deg);mask-image:linear-gradient(#000,transparent)}
+.curtain{position:absolute;z-index:-1;top:-106px;width:47%;height:193px;border-radius:50%;border-bottom:3px solid #eaa748;background:repeating-radial-gradient(ellipse at 50% 30%,#5e061b 0%,#aa0e21 8%,#ed312d 11%,#95071b 15%);box-shadow:0 7px 22px #4600138c;pointer-events:none}
+.curtain.left{left:-8%;transform:rotate(-10deg)}.curtain.right{right:-8%;transform:rotate(10deg)}
+.hero{position:relative;text-align:center;padding:38px 116px 33px;max-width:1120px;margin:auto;color:#ffe5ab}
+.hero h1{font-family:"Times New Roman",serif;font-size:clamp(2.55rem,6.5vw,5.0rem);letter-spacing:-.035em;line-height:1.03;margin:8px 0 12px;color:#ffe6a4;text-shadow:0 2px #9b4313,0 5px 0 #68101a,0 9px 24px #59010d}
+.hero h1 span{white-space:nowrap}
+.hero p{font-weight:600;color:#fff2d7;margin:0;font-size:clamp(.91rem,2vw,1.06rem)}
+.flourish{display:flex;justify-content:center;align-items:center;gap:12px;color:#ffe091;font-size:15px;line-height:1}
+.flourish::before,.flourish::after{content:"";width:66px;height:1px;background:linear-gradient(90deg,transparent,#ffd478)}
+.flourish::after{transform:rotate(180deg)}
+.lantern{position:absolute;top:45px;width:71px;height:62px;border-radius:44%;background:repeating-radial-gradient(ellipse at 50% 50%,transparent 0 8px,#ffcc654f 9px 10px),radial-gradient(ellipse at 42% 30%,#ff7654,#eb211e 46%,#810020 92%);border:2px solid #ffd777;box-shadow:0 0 34px #ff951b8c,inset 0 0 10px #ffb84b70,0 7px 14px #5e061b80;display:grid;place-items:center;color:#fff3a7;font:700 29px Georgia,serif;text-shadow:0 2px #83101a;pointer-events:none}
+.lantern::before,.lantern::after{content:"";position:absolute;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#a65718,#ffe28a,#a65718);border-radius:3px}
+.lantern::before{width:24px;height:8px;top:-8px;box-shadow:0 0 3px #7a0820}
+.lantern::after{width:22px;height:7px;bottom:-6px}
+.lantern span{position:absolute;top:100%;height:30px;width:10px;margin-top:6px;background:linear-gradient(90deg,#cf551b,#ffdc6d,#d26a1b);clip-path:polygon(44% 0,56% 0,61% 49%,100% 100%,0 100%,39% 49%)}
+.lantern i{position:absolute;width:1px;height:46px;background:#ffda7b;bottom:calc(100% + 7px)}
+.lantern.left{left:55px;transform:rotate(9deg)}.lantern.right{right:55px;transform:rotate(-9deg)}
+.layout{max-width:670px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+.presentation{max-width:1080px;grid-template-columns:minmax(0,1fr) minmax(245px,310px)}
+.card{min-width:0;background:linear-gradient(145deg,#fffaf0,#fff0d5);border:1px solid #ffdb87;border-radius:22px;box-shadow:0 0 0 3px #7410244c,0 12px 35px #540b2866;padding:23px}
+.card h2{font-size:1.34rem;line-height:1.2;margin:0;color:#771126}
+.description{margin:7px 0 15px;color:var(--muted);font-size:.87rem}
+.toolbar,.list-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toolbar{margin-bottom:14px}
+.list-actions{margin-top:12px}
+.btn{border:1px solid #dba75e;border-radius:9px;padding:8px 11px;color:#701727;background:#ffeed3;font-size:.84rem;font-weight:700;min-height:40px}
+.btn:hover:not(:disabled){background:#ffe2b0}
+.btn.primary{border-color:#9c142b;background:#a9132b;color:#fff6e1}
+.btn.primary:hover:not(:disabled){background:#8c1026}
+.btn:disabled{opacity:.56}
+.link{border:0;background:none;color:#85233a;text-decoration:underline;text-underline-offset:3px;padding:7px 4px;font-size:.82rem;font-weight:600;min-height:36px}
+.link:hover:not(:disabled){color:#ab1030}
+.link:disabled{opacity:.55}
+.import-note{color:var(--muted);font-size:.8rem;margin:0 0 13px}
+.status{font-size:.82rem;font-weight:650;color:#524674;margin:0 0 10px}
+.status.error{color:#a3102a}
+.table{border:1px solid #edd0a2;border-radius:12px;overflow:hidden;background:#fffaf0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(88px,120px) 30px;gap:8px;align-items:center;padding:7px 10px}
+.table-head{background:#ffe9c7;font-size:.75rem;font-weight:750;color:#6e3133}
+.rows{max-height:288px;overflow:auto}
+.rows .row+.row{border-top:1px solid #f4e1c3}
+.row input{width:100%;min-width:0;border:1px solid #e7c795;border-radius:7px;background:#fffefa;color:var(--ink);padding:7px 8px;font-size:.87rem;min-height:35px}
+.row input[aria-invalid="true"]{border-color:#b01b37;background:#fff2f1}
+.row input:disabled{opacity:.7}
+.remove{width:30px;height:35px;line-height:1;padding:0;border:0;border-radius:7px;background:none;color:#86253b;font-size:1.15rem}
+.remove:hover:not(:disabled){background:#ffe2d5}
+.remove:disabled{opacity:.5}
+.summary{border-top:1px solid #ead0a7;margin-top:15px;padding-top:13px;color:#694144;font-size:.83rem}
+.switch{display:flex;gap:7px;align-items:center;font-weight:700;cursor:pointer;margin-top:10px;width:fit-content}
+.switch input{accent-color:#a9122b;width:17px;height:17px;margin:0}
+.stage-card{position:relative;padding:19px 23px 20px;text-align:center;color:#ffe5a6;border:1px solid #fbc76b;background:radial-gradient(ellipse at 50% 45%,#d42a43,#8e1236 55%,#5f0d2f);box-shadow:inset 0 0 0 4px #69102c6e,0 12px 35px #540b2866;overflow:hidden}
+.stage-card::before{content:"";position:absolute;inset:8px;border:1px solid #ffca674d;border-radius:14px;pointer-events:none}
+.stage-card h2{color:#ffe5a6;font:700 1.55rem Georgia,serif;position:relative}
+.wheel{margin:12px auto 15px;width:min(100%,465px,max(320px, calc(100svh - 400px)));aspect-ratio:1;position:relative;display:grid;place-items:center;border-radius:50%;background:linear-gradient(150deg,#fff0ae,#ffcb59 20%,#ae551b 49%,#ffca63 73%,#ffecad);box-shadow:0 0 27px #ffae4069,0 10px 26px #410820aa,inset 0 0 0 2px #ffe9a4}
+.wheel::before{content:"";position:absolute;z-index:1;inset:5px;border-radius:50%;border:2px dotted #fff0bc;pointer-events:none}
+canvas{position:absolute;width:calc(100% - 22px);height:calc(100% - 22px);border-radius:50%}
+.hub{position:absolute;z-index:2;display:grid;place-items:center;width:19%;aspect-ratio:1;border-radius:50%;border:2px solid #ffe8a8;background:radial-gradient(circle at 38% 26%,#fff2b3,#ffc34f 63%,#bb5419);color:#93122b;box-shadow:0 3px 12px #431023a6;font-size:clamp(1.35rem,4vw,2.1rem);pointer-events:none}
+.pointer{position:absolute;z-index:3;top:-8px;left:50%;width:31px;height:36px;transform:translateX(-50%);filter:drop-shadow(0 3px 3px #57061b)}
+.pointer::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#fff4bf,#ffce59 58%,#bd651b);clip-path:polygon(0 0,100% 0,50% 100%)}
+.spin{position:relative;min-width:200px;min-height:46px;padding:8px 22px;border:1px solid #ffe8a3;border-radius:999px;background:linear-gradient(#fff2b1,#ffc855 60%,#e89a31);color:#650f29;font-weight:850;box-shadow:0 4px 0 #8a3c20,0 6px 15px #35081980}
+.spin:hover:not(:disabled){background:#ffe095}
+.spin:disabled{filter:saturate(.6);opacity:.84}
+.result{position:relative;margin:12px auto 0;min-height:44px;display:flex;flex-direction:column;justify-content:center;color:#ffebd3;font-size:.84rem;overflow-wrap:anywhere}
+.result strong{display:block;font:700 clamp(1.75rem,5vw,2.65rem)/1.14 "Times New Roman",serif;color:#ffe594;margin:3px 0}
+.participant-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.participant-count{border-radius:999px;background:#ffe6bd;color:#721a2c;font-weight:750;min-width:2rem;text-align:center;padding:2px 7px;font-size:.83rem;font-variant-numeric:tabular-nums}
+.participant-list{max-height:min(510px,61vh);overflow:auto;list-style:none;margin:0;padding:0}
+.participant-list li{display:flex;align-items:center;gap:9px;padding:9px 8px;overflow-wrap:anywhere;font-size:.93rem}
+.participant-list li+li{border-top:1px solid #ecd5b3}
+.participant-list li::before{content:"";background:var(--slice);border:1px solid #6b251a55;border-radius:50%;flex:0 0 10px;height:10px}
+.participant-list li[aria-current="true"]{background:#ffe5a5;border-radius:6px;color:#711626;font-weight:750}
+.participant-empty{margin:0;color:var(--muted);font-size:.9rem}
+.history{padding:16px 23px}
+.history summary{cursor:pointer;color:#771126;font-weight:750}
+.history ol{margin:10px 0 0;padding-left:24px;max-height:230px;overflow:auto}
+.history li{padding:4px 0;overflow-wrap:anywhere}
+.history .link{margin-top:7px}
+.draw-settings{display:grid;grid-template-columns:minmax(110px,.65fr) minmax(0,1.35fr);gap:12px;margin-top:12px}
+.draw-settings label{display:grid;gap:5px;font-weight:700;align-content:start}
+.draw-settings input,.draw-settings select{width:100%;min-width:0;border:1px solid #e7c795;border-radius:7px;background:#fffefa;color:var(--ink);padding:7px 8px;min-height:38px}
+.settings-help{margin-top:6px}
+.confetti{position:fixed;pointer-events:none;z-index:4;inset:0;overflow:hidden}
+.confetti span{position:absolute;top:-20px;width:8px;height:13px;animation:fall 1.9s cubic-bezier(.21,.51,.61,.99) both}
+@keyframes fall{to{transform:translate(var(--drift),105vh) rotate(540deg);opacity:.1}}
+@media(max-width:800px){.layout{max-width:570px}.presentation{grid-template-columns:minmax(0,1fr)}.hero{padding-inline:65px}.lantern{scale:.76}.lantern.left{left:5px}.lantern.right{right:5px}}
+@media(max-width:430px){.stage{padding-inline:12px}.hero{padding:32px 36px 25px}.hero h1{font-size:2.48rem}.lantern{scale:.57;top:24px}.lantern.left{left:-18px}.lantern.right{right:-18px}.card{padding:16px}.row{grid-template-columns:minmax(0,1fr) 78px 26px;gap:5px;padding-inline:7px}.remove{width:26px}.draw-settings{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.confetti{display:none}}
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="curtain left" aria-hidden="true"></div><div class="curtain right" aria-hidden="true"></div>
+  <header class="hero">
+    <div class="lantern left" aria-hidden="true"><i></i>福<span></span></div>
+    <div class="lantern right" aria-hidden="true"><i></i>喜<span></span></div>
+    <div class="flourish" aria-hidden="true">✦</div>
+    <h1 id="public-title"><span>Vòng quay</span> <span>may mắn</span></h1>
+    <h1 id="admin-title" hidden><span>Quản lý</span> <span>quay thưởng</span></h1>
+  </header>
+  <div id="admin-page" class="layout" hidden>
+    <section class="card" aria-labelledby="people-title">
+      <h2 id="people-title">Danh sách tham gia</h2>
+      <p class="description">Mỗi người đủ điều kiện có một ô bằng nhau. Trọng số chỉ dùng để chọn người trúng. Người có trọng số 0 không tham gia quay.</p>
+      <div class="toolbar">
+        <button type="button" id="import" class="btn primary">↑ Nhập Excel</button>
+        <button type="button" id="template" class="btn">↓ Tải file mẫu</button>
+        <a href="./Vong-quay-may-man.html" target="_blank" rel="noopener" class="link">Mở màn hình quay ↗</a>
+        <input type="file" id="file" accept=".xlsx,.xls,.csv" hidden>
+      </div>
+      <p class="import-note">Hỗ trợ .xlsx, .xls, .csv. Nhập từ trang tính đầu tiên và thay thế danh sách hiện tại.</p>
+      <p class="status" id="status" role="status" hidden></p>
+      <div class="table">
+        <div class="row table-head" aria-hidden="true"><span>Họ và tên</span><span>Trọng số</span><span></span></div>
+        <div class="rows" id="rows"></div>
+      </div>
+      <div class="list-actions">
+        <button type="button" id="add" class="btn">＋ Thêm người</button>
+        <button type="button" id="demo" class="link">Điền danh sách mẫu</button>
+        <button type="button" id="clear" class="link">Xóa danh sách</button>
+      </div>
+      <div class="summary">
+        <div id="summary"></div>
+        <label class="switch"><input type="checkbox" id="exclude"> Loại người đã trúng khỏi lượt sau</label>
+        <div class="draw-settings">
+          <label>Thời gian quay (giây)<input type="number" id="spin-time" min="1" max="60" step="1" value="6"></label>
+          <label>Chọn trước người trúng
+            <select id="preset-winner" aria-describedby="preset-help">
+              <option value="">Quay ngẫu nhiên theo trọng số</option>
+            </select>
+          </label>
+        </div>
+        <p class="description settings-help" id="preset-help">Nếu chọn một tên, tên đó sẽ trúng ở lượt kế tiếp. Các lượt sau tự động quay theo trọng số.</p>
+        <p class="import-note">Danh sách tự lưu và cập nhật trên màn hình quay khi hai trang mở cùng trình duyệt.</p>
+      </div>
+    </section>
+    <details class="card history" id="history" hidden>
+      <summary id="history-title">Lịch sử trúng thưởng</summary>
+      <ol id="history-list" reversed></ol>
+      <button type="button" id="reset-history" class="link">Xóa lịch sử trúng thưởng</button>
+    </details>
+  </div>
+  <div id="public-page" class="layout presentation" hidden>
+    <section class="card stage-card" aria-labelledby="public-title">
+      <div class="wheel" aria-hidden="true">
+        <canvas id="wheel" width="720" height="720"></canvas>
+        <div class="hub">✦</div><div class="pointer"></div>
+      </div>
+      <button type="button" id="spin" class="spin" disabled>✦ &nbsp; Quay ngay</button>
+      <div class="result" id="result" role="status" aria-live="polite"></div>
+    </section>
+    <aside class="card" aria-labelledby="participants-title">
+      <div class="participant-heading">
+        <h2 id="participants-title">Người tham gia</h2>
+        <span class="participant-count" id="participant-count" aria-label="0 người">0</span>
+      </div>
+      <p id="participant-empty" class="participant-empty">Chưa có người tham gia lượt quay.</p>
+      <ul id="participant-list" class="participant-list" role="list" hidden></ul>
+    </aside>
+  </div>
+</main>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+<!-- XLSX_LIBRARY -->
+<!-- APP_SCRIPT -->
+</body>
+</html>
