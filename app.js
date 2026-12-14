@@ -482,9 +482,10 @@
     wheel.style.transition = "none";
     wheel.style.transform = "rotate(" + rotation % 360 + "deg)";
     wheel.getBoundingClientRect();
-    const turns = shortSpin ? 1 : Math.max(2, Math.round(duration / 550));
+    const seconds = duration / 1000;
+    const turns = shortSpin ? 1 : Math.max(5, Math.round(seconds * 2.5 + 3));
     rotation = rotation % 360 + 360 * turns + travel;
-    wheel.style.transition = "transform " + duration + "ms cubic-bezier(.12,.66,.08,1)";
+    wheel.style.transition = "transform " + duration + "ms cubic-bezier(.12,.85,.22,1)";
     wheel.style.transform = "rotate(" + rotation + "deg)";
     setTimeout(() => {
       const latest = readStore();
