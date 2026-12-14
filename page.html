@@ -68,7 +68,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 .stage-card{position:relative;padding:19px 23px 20px;text-align:center;color:#ffe5a6;border:1px solid #fbc76b;background:radial-gradient(ellipse at 50% 45%,#d42a43,#8e1236 55%,#5f0d2f);box-shadow:inset 0 0 0 4px #69102c6e,0 12px 35px #540b2866;overflow:hidden}
 .stage-card::before{content:"";position:absolute;inset:8px;border:1px solid #ffca674d;border-radius:14px;pointer-events:none}
 .stage-card h2{color:#ffe5a6;font:700 1.55rem Georgia,serif;position:relative}
-.wheel{margin:12px auto 15px;width:min(100%,465px,max(320px, calc(100svh - 400px)));aspect-ratio:1;position:relative;display:grid;place-items:center;border-radius:50%;background:linear-gradient(150deg,#fff0ae,#ffcb59 20%,#ae551b 49%,#ffca63 73%,#ffecad);box-shadow:0 0 27px #ffae4069,0 10px 26px #410820aa,inset 0 0 0 2px #ffe9a4}
+.wheel{margin:12px auto 15px;width:min(100%,465px,max(320px, calc(100svh - 400px)));aspect-ratio:1;position:relative;display:grid;place-items:center;border-radius:50%;background:linear-gradient(150deg,#fff0ae,#ffcb59 20%,#ae551b 49%,#ffca63 73%,#ffecad);box-shadow:0 0 27px #ffae4069,0 10px 26px #410820aa,inset 0 0 0 2px #ffe9a4;transition:filter .18s ease}
+.wheel.ready{cursor:pointer}
+.wheel.ready:hover{filter:brightness(1.04)}
 .wheel::before{content:"";position:absolute;z-index:1;inset:5px;border-radius:50%;border:2px dotted #fff0bc;pointer-events:none}
 canvas{position:absolute;width:calc(100% - 22px);height:calc(100% - 22px);border-radius:50%}
 .hub{position:absolute;z-index:2;display:grid;place-items:center;width:19%;aspect-ratio:1;border-radius:50%;border:2px solid #ffe8a8;background:radial-gradient(circle at 38% 26%,#fff2b3,#ffc34f 63%,#bb5419);color:#93122b;box-shadow:0 3px 12px #431023a6;font-size:clamp(1.35rem,4vw,2.1rem);pointer-events:none}

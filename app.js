@@ -242,6 +242,7 @@
       presetWinner.value = active.some(({ id }) => id === presetId) ? presetId : "";
     } else {
       spinner.disabled = spinning || invalid || !distribution.length;
+      wheel.parentElement.classList.toggle("ready", !spinner.disabled);
       if (redraw) {
         drawWheel(distribution);
         renderParticipants(distribution, latestWinner()?.personId);
@@ -294,6 +295,7 @@
     document.querySelectorAll("#rows input,#rows button,#add,#demo,#clear,#import,#exclude,#reset-history,#spin-time,#preset-winner")
       .forEach((control) => { control.disabled = locked; });
     spinner.disabled = locked;
+    wheel.parentElement.classList.toggle("ready", !spinner.disabled);
   }
 
   function replacePeople(entries) {
@@ -459,6 +461,7 @@
     XLSX.utils.book_append_sheet(workbook, sample, "Danh sách");
     XLSX.writeFile(workbook, "Mau-danh-sach-quay-thuong.xlsx");
   });
+  wheel.parentElement.addEventListener("click", () => spinner.click());
   spinner.addEventListener("click", () => {
     sync();
     if (spinner.disabled || spinning) return;
