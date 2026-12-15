@@ -8,6 +8,7 @@
   const spinner = get("spin");
   const exclude = get("exclude");
   const spinTime = get("spin-time");
+  const presetFilter = get("preset-filter");
   const presetWinner = get("preset-winner");
   const fileInput = get("file");
   const status = get("status");
@@ -256,10 +257,18 @@
         : active.length + " người sẵn sàng cho lượt quay tiếp theo.";
       const counts = new Map();
       for (const item of active) counts.set(item.name, (counts.get(item.name) || 0) + 1);
-      const options = active.map(({ name, id, index }) => new Option(
+      const query = normalizeHeader(presetFilter.value);
+      const filtered = query
+        ? active.filter(({ id, name }) => id === presetId || normalizeHeader(name).includes(query))
+        : active;
+      const options = filtered.map(({ name, id, index }) => new Option(
         counts.get(name) > 1 ? name + " (dòng " + (index + 1) + ")" : name, id
       ));
-      presetWinner.replaceChildren(new Option("Quay ngẫu nhiên theo trọng số", ""), ...options);
+      const defaultOption = new Option(
+        query && !options.length ? "Không tìm thấy người phù hợp" : "Quay ngẫu nhiên theo trọng số",
+        ""
+      );
+      presetWinner.replaceChildren(defaultOption, ...options);
       presetWinner.value = active.some(({ id }) => id === presetId) ? presetId : "";
     } else {
       spinner.disabled = spinning || invalid || !distribution.length;
@@ -314,7 +323,7 @@
   }
 
   function lockControls(locked) {
-    document.querySelectorAll("#rows input,#rows button,#add,#demo,#clear,#import,#exclude,#reset-history,#clear-winners,#spin-time,#preset-winner")
+    document.querySelectorAll("#rows input,#rows button,#add,#demo,#clear,#import,#exclude,#reset-history,#clear-winners,#spin-time,#preset-filter,#preset-winner")
       .forEach((control) => { control.disabled = locked; });
     if (!locked) get("clear-winners").disabled = history.length === 0;
     spinner.disabled = locked;
@@ -457,6 +466,7 @@
     saveEditor({ spinSeconds: duration });
     setStatus("");
   });
+  presetFilter.addEventListener("input", () => update());
   presetWinner.addEventListener("change", () => saveEditor({ presetId: presetWinner.value || null }));
   function clearWinnersHistory(focusTarget) {
     if (!history.length) return;
