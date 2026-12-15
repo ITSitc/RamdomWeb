@@ -200,8 +200,26 @@
     list.replaceChildren(entries);
   }
 
+  function renderWinners() {
+    const list = get("winner-list");
+    const count = get("winner-count");
+    count.textContent = history.length;
+    count.setAttribute("aria-label", history.length + " người");
+    get("winner-empty").hidden = history.length > 0;
+    list.hidden = history.length === 0;
+    const entries = document.createDocumentFragment();
+    for (const winner of history) {
+      const item = document.createElement("li");
+      item.textContent = winner.name;
+      entries.append(item);
+    }
+    list.replaceChildren(entries);
+    list.scrollTop = list.scrollHeight;
+  }
+
   function renderHistory() {
     get("history").hidden = history.length === 0;
+    get("clear-winners").disabled = history.length === 0;
     get("history-title").textContent = "Lịch sử trúng thưởng (" + history.length + ")";
     const entries = history.slice().reverse().map((winner) => {
       const item = document.createElement("li");
@@ -249,6 +267,7 @@
       if (redraw) {
         drawWheel(distribution);
         renderParticipants(distribution, latestWinner()?.personId);
+        renderWinners();
       }
     }
   }
@@ -295,8 +314,9 @@
   }
 
   function lockControls(locked) {
-    document.querySelectorAll("#rows input,#rows button,#add,#demo,#clear,#import,#exclude,#reset-history,#spin-time,#preset-winner")
+    document.querySelectorAll("#rows input,#rows button,#add,#demo,#clear,#import,#exclude,#reset-history,#clear-winners,#spin-time,#preset-winner")
       .forEach((control) => { control.disabled = locked; });
+    if (!locked) get("clear-winners").disabled = history.length === 0;
     spinner.disabled = locked;
     wheel.parentElement.classList.toggle("ready", !spinner.disabled);
   }
@@ -438,8 +458,9 @@
     setStatus("");
   });
   presetWinner.addEventListener("change", () => saveEditor({ presetId: presetWinner.value || null }));
-  get("reset-history").addEventListener("click", () => {
-    if (!confirm("Xóa toàn bộ lịch sử trúng thưởng? Những người đã trúng sẽ có thể tham gia quay lại.")) return;
+  function clearWinnersHistory(focusTarget) {
+    if (!history.length) return;
+    if (!confirm("Xóa toàn bộ danh sách trúng thưởng vòng quay? Những người đã trúng sẽ có thể tham gia quay lại.")) return;
     const { state } = readStore();
     const reset = { ...state, history: [], resetId: crypto.randomUUID() };
     if (!writeStore(reset)) return;
@@ -447,9 +468,12 @@
     exclude.checked = reset.exclude;
     renderRows();
     renderHistory();
-    setStatus("Đã xóa lịch sử trúng thưởng.");
-    exclude.focus();
-  });
+    setStatus("Đã xóa danh sách trúng thưởng vòng quay.");
+    if (focusTarget) focusTarget.focus();
+  }
+
+  get("reset-history").addEventListener("click", () => clearWinnersHistory(exclude));
+  get("clear-winners").addEventListener("click", () => clearWinnersHistory(exclude));
   get("import").addEventListener("click", () => fileInput.click());
   fileInput.addEventListener("change", async () => {
     const selected = fileInput.files[0];
@@ -528,6 +552,7 @@
       writeStore({ ...latest.state, people, history, exclude: exclude.checked });
       setResult(entry);
       renderParticipants(distributionAtSpin, entry.personId);
+      renderWinners();
       celebrate();
       showWinnerPopup(entry.name);
       update(false);

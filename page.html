@@ -33,7 +33,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 .lantern i{position:absolute;width:1px;height:46px;background:#ffda7b;bottom:calc(100% + 7px)}
 .lantern.left{left:55px;transform:rotate(9deg)}.lantern.right{right:55px;transform:rotate(-9deg)}
 .layout{max-width:670px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
-.presentation{max-width:1080px;grid-template-columns:minmax(0,1fr) minmax(245px,310px)}
+.presentation{max-width:1340px;grid-template-columns:minmax(220px,285px) minmax(0,1fr) minmax(220px,285px)}
 .card{min-width:0;background:linear-gradient(145deg,#fffaf0,#fff0d5);border:1px solid #ffdb87;border-radius:22px;box-shadow:0 0 0 3px #7410244c,0 12px 35px #540b2866;padding:23px}
 .card h2{font-size:1.34rem;line-height:1.2;margin:0;color:#771126}
 .description{margin:7px 0 15px;color:var(--muted);font-size:.87rem}
@@ -89,6 +89,13 @@ canvas{position:absolute;width:calc(100% - 22px);height:calc(100% - 22px);border
 .participant-list li::before{content:"";background:var(--slice);border:1px solid #6b251a55;border-radius:50%;flex:0 0 10px;height:10px}
 .participant-list li[aria-current="true"]{background:#ffe5a5;border-radius:6px;color:#711626;font-weight:750}
 .participant-empty{margin:0;color:var(--muted);font-size:.9rem}
+.winner-list{max-height:min(510px,61vh);overflow:auto;list-style:none;margin:0;padding:0;counter-reset:winner}
+.winner-list li{display:flex;align-items:center;gap:9px;padding:9px 8px;overflow-wrap:anywhere;font-size:.93rem;counter-increment:winner}
+.winner-list li+li{border-top:1px solid #ecd5b3}
+.winner-list li::before{content:counter(winner);flex:0 0 22px;height:22px;border-radius:999px;background:#ffe3a8;color:#7a1326;font-size:.76rem;font-weight:800;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.winner-list li:last-child{background:#ffe5a5;border-radius:6px;color:#711626;font-weight:750}
+.winner-list li:last-child::before{background:#a9132b;color:#fff6e1}
+.admin-clear-winners{margin-top:12px}
 .history{padding:16px 23px}
 .history summary{cursor:pointer;color:#771126;font-weight:750}
 .history ol{margin:10px 0 0;padding-left:24px;max-height:230px;overflow:auto}
@@ -120,7 +127,7 @@ canvas{position:absolute;width:calc(100% - 22px);height:calc(100% - 22px);border
   body.is-public .hero{flex:0 0 auto;width:100%;padding:12px 110px 8px}
   body.is-public .hero h1{font-size:clamp(2.1rem,min(4.6vw,6.2vh),3.75rem);margin:2px 0 4px}
   body.is-public .lantern{top:24px;scale:.86}
-  body.is-public #public-page{flex:1 1 auto;min-height:0;width:100%;max-width:1100px;margin:0 auto;grid-template-rows:auto minmax(0,1fr);gap:12px 18px;align-items:stretch}
+  body.is-public #public-page{flex:1 1 auto;min-height:0;width:100%;max-width:1340px;margin:0 auto;grid-template-rows:auto minmax(0,1fr);gap:12px 18px;align-items:stretch}
   body.is-public .partner-logos{padding:13px 48px 9px;gap:10px 32px;margin:0 auto}
   body.is-public .partner-logos img{height:36px;max-width:155px}
   body.is-public .partner-logos img.logo-wide{height:25px;max-width:165px}
@@ -131,9 +138,9 @@ canvas{position:absolute;width:calc(100% - 22px);height:calc(100% - 22px);border
   body.is-public .result{margin:8px auto 0;min-height:52px}
   body.is-public .result strong{font-size:clamp(1.45rem,min(3.5vw,4.2vh),2.25rem);margin:2px 0 0}
   body.is-public #public-page>aside.card{display:flex;flex-direction:column;min-height:0;max-height:100%;padding:18px 20px}
-  body.is-public .participant-list{flex:1 1 auto;min-height:0;max-height:none}
+  body.is-public .participant-list,body.is-public .winner-list{flex:1 1 auto;min-height:0;max-height:none}
 }
-@media(max-width:800px){.layout{max-width:570px}.presentation{grid-template-columns:minmax(0,1fr)}.hero{padding-inline:65px}.lantern{scale:.76}.lantern.left{left:5px}.lantern.right{right:5px}}
+@media(max-width:800px){.layout{max-width:570px}.presentation{grid-template-columns:minmax(0,1fr)}.stage-card{order:1}.winners-card{order:2}.participants-card{order:3}.hero{padding-inline:65px}.lantern{scale:.76}.lantern.left{left:5px}.lantern.right{right:5px}}
 @media(max-width:600px){.partner-logos{border-radius:28px 28px 12px 12px;padding:14px 18px 12px;gap:10px 20px}}
 @media(max-width:430px){.stage{padding-inline:12px}.hero{padding:32px 36px 20px}.hero h1{font-size:2.48rem}.lantern{scale:.57;top:24px}.lantern.left{left:-18px}.lantern.right{right:-18px}.card{padding:16px}.row{grid-template-columns:minmax(0,1fr) 78px 26px;gap:5px;padding-inline:7px}.remove{width:26px}.draw-settings{grid-template-columns:minmax(0,1fr)}.partner-logos{gap:10px 16px;padding:12px 14px}.partner-logos img{height:34px;max-width:130px}.partner-logos img.logo-wide{height:24px;max-width:140px}.partner-logos img.logo-tall{height:42px}}
 @media(prefers-reduced-motion:reduce){.confetti{display:none}}
@@ -182,13 +189,16 @@ canvas{position:absolute;width:calc(100% - 22px);height:calc(100% - 22px);border
           </label>
         </div>
         <p class="description settings-help" id="preset-help">Nếu chọn một tên, tên đó sẽ trúng ở lượt kế tiếp. Các lượt sau tự động quay theo trọng số.</p>
+        <div class="admin-clear-winners">
+          <button type="button" id="clear-winners" class="btn">Xóa danh sách trúng thưởng vòng quay</button>
+        </div>
         <p class="import-note">Danh sách tự lưu và cập nhật trên màn hình quay khi hai trang mở cùng trình duyệt.</p>
       </div>
     </section>
     <details class="card history" id="history" hidden>
       <summary id="history-title">Lịch sử trúng thưởng</summary>
       <ol id="history-list" reversed></ol>
-      <button type="button" id="reset-history" class="link">Xóa lịch sử trúng thưởng</button>
+      <button type="button" id="reset-history" class="link">Xóa danh sách trúng thưởng vòng quay</button>
     </details>
   </div>
   <div id="public-page" class="layout presentation" hidden>
@@ -198,6 +208,14 @@ canvas{position:absolute;width:calc(100% - 22px);height:calc(100% - 22px);border
       <img src="<!-- LOGO_GN -->" alt="GN">
       <img src="<!-- LOGO_TINNGHIA -->" alt="Tin Nghia Logistics" class="logo-blend">
     </div>
+    <aside class="card winners-card" aria-labelledby="winners-title">
+      <div class="participant-heading">
+        <h2 id="winners-title">Người trúng giải</h2>
+        <span class="participant-count" id="winner-count" aria-label="0 người">0</span>
+      </div>
+      <p id="winner-empty" class="participant-empty">Chưa có người trúng giải.</p>
+      <ol id="winner-list" class="winner-list" hidden></ol>
+    </aside>
     <section class="card stage-card" aria-labelledby="public-title">
       <div class="wheel" aria-hidden="true">
         <canvas id="wheel" width="720" height="720"></canvas>
@@ -206,7 +224,7 @@ canvas{position:absolute;width:calc(100% - 22px);height:calc(100% - 22px);border
       <button type="button" id="spin" class="spin" disabled>✦ &nbsp; Quay ngay</button>
       <div class="result" id="result" role="status" aria-live="polite"></div>
     </section>
-    <aside class="card" aria-labelledby="participants-title">
+    <aside class="card participants-card" aria-labelledby="participants-title">
       <div class="participant-heading">
         <h2 id="participants-title">Người tham gia</h2>
         <span class="participant-count" id="participant-count" aria-label="0 người">0</span>
