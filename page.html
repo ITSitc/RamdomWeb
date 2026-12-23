@@ -95,7 +95,9 @@ canvas{position:absolute;width:calc(100% - 22px);height:calc(100% - 22px);border
 .winner-list li::before{content:counter(winner);flex:0 0 22px;height:22px;border-radius:999px;background:#ffe3a8;color:#7a1326;font-size:.76rem;font-weight:800;display:grid;place-items:center;font-variant-numeric:tabular-nums}
 .winner-list li:last-child{background:#ffe5a5;border-radius:6px;color:#711626;font-weight:750}
 .winner-list li:last-child::before{background:#a9132b;color:#fff6e1}
-.admin-clear-winners{margin-top:12px}
+.admin-clear-winners{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.history-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:7px}
+.history-actions .link{margin-top:0}
 .history{padding:16px 23px}
 .history summary{cursor:pointer;color:#771126;font-weight:750}
 .history ol{margin:10px 0 0;padding-left:24px;max-height:230px;overflow:auto}
@@ -195,6 +197,7 @@ canvas{position:absolute;width:calc(100% - 22px);height:calc(100% - 22px);border
         </div>
         <p class="description settings-help" id="preset-help">Nếu chọn một tên, tên đó sẽ trúng ở lượt kế tiếp. Các lượt sau tự động quay theo trọng số.</p>
         <div class="admin-clear-winners">
+          <button type="button" id="export-winners" class="btn primary">↓ Xuất Excel trúng thưởng</button>
           <button type="button" id="clear-winners" class="btn">Xóa danh sách trúng thưởng vòng quay</button>
         </div>
         <p class="import-note">Danh sách tự lưu và cập nhật trên màn hình quay khi hai trang mở cùng trình duyệt.</p>
@@ -203,7 +206,10 @@ canvas{position:absolute;width:calc(100% - 22px);height:calc(100% - 22px);border
     <details class="card history" id="history" hidden>
       <summary id="history-title">Lịch sử trúng thưởng</summary>
       <ol id="history-list" reversed></ol>
-      <button type="button" id="reset-history" class="link">Xóa danh sách trúng thưởng vòng quay</button>
+      <div class="history-actions">
+        <button type="button" id="export-history" class="link">Xuất Excel trúng thưởng</button>
+        <button type="button" id="reset-history" class="link">Xóa danh sách trúng thưởng vòng quay</button>
+      </div>
     </details>
   </div>
   <div id="public-page" class="layout presentation" hidden>

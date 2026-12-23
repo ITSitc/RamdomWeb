@@ -51,7 +51,8 @@
       : [participant()];
     const winners = Array.isArray(stored.history) ? stored.history.map((winner) => ({
       name: winner.name,
-      personId: Object.hasOwn(winner, "personId") ? winner.personId : entries[winner.index]?.id ?? null
+      personId: Object.hasOwn(winner, "personId") ? winner.personId : entries[winner.index]?.id ?? null,
+      wonAt: typeof winner.wonAt === "string" ? winner.wonAt : ""
     })) : [];
     return { raw, state: {
       people: entries, history: winners, exclude: Boolean(stored.exclude), resetId: stored.resetId ?? null,
@@ -221,6 +222,7 @@
   function renderHistory() {
     get("history").hidden = history.length === 0;
     get("clear-winners").disabled = history.length === 0;
+    get("export-winners").disabled = history.length === 0;
     get("history-title").textContent = "Lịch sử trúng thưởng (" + history.length + ")";
     const entries = history.slice().reverse().map((winner) => {
       const item = document.createElement("li");
@@ -323,9 +325,12 @@
   }
 
   function lockControls(locked) {
-    document.querySelectorAll("#rows input,#rows button,#add,#demo,#clear,#import,#exclude,#reset-history,#clear-winners,#spin-time,#preset-filter,#preset-winner")
+    document.querySelectorAll("#rows input,#rows button,#add,#demo,#clear,#import,#exclude,#reset-history,#clear-winners,#export-winners,#export-history,#spin-time,#preset-filter,#preset-winner")
       .forEach((control) => { control.disabled = locked; });
-    if (!locked) get("clear-winners").disabled = history.length === 0;
+    if (!locked) {
+      get("clear-winners").disabled = history.length === 0;
+      get("export-winners").disabled = history.length === 0;
+    }
     spinner.disabled = locked;
     wheel.parentElement.classList.toggle("ready", !spinner.disabled);
   }
@@ -470,7 +475,8 @@
   presetWinner.addEventListener("change", () => saveEditor({ presetId: presetWinner.value || null }));
   function clearWinnersHistory(focusTarget) {
     if (!history.length) return;
-    if (!confirm("Xóa toàn bộ danh sách trúng thưởng vòng quay? Những người đã trúng sẽ có thể tham gia quay lại.")) return;
+    if (!confirm("Bạn đã xuất (export) danh sách trúng thưởng ra Excel chưa?\n\nNhấn OK nếu bạn ĐÃ xuất file và muốn tiếp tục xóa, hoặc nhấn Hủy để quay lại xuất file trước.")) return;
+    if (!confirm("Xác nhận xóa toàn bộ danh sách trúng thưởng vòng quay? Những người đã trúng sẽ có thể tham gia quay lại.")) return;
     const { state } = readStore();
     const reset = { ...state, history: [], resetId: crypto.randomUUID() };
     if (!writeStore(reset)) return;
@@ -482,8 +488,31 @@
     if (focusTarget) focusTarget.focus();
   }
 
+  function exportWinners() {
+    sync();
+    if (!history.length) {
+      setStatus("Chưa có người trúng thưởng để xuất file.", true);
+      return;
+    }
+    const workbook = XLSX.utils.book_new();
+    const sheetData = [
+      ["STT", "Họ và tên", "Thời gian trúng"],
+      ...history.map((winner, index) => [index + 1, winner.name, winner.wonAt || ""])
+    ];
+    const sheet = XLSX.utils.aoa_to_sheet(sheetData);
+    sheet["!cols"] = [{ wch: 8 }, { wch: 30 }, { wch: 22 }];
+    XLSX.utils.book_append_sheet(workbook, sheet, "Trúng thưởng");
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    const dateTag = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+    XLSX.writeFile(workbook, "Danh-sach-trung-thuong-" + dateTag + ".xlsx");
+    setStatus("Đã xuất danh sách " + history.length + " người trúng thưởng ra Excel.");
+  }
+
   get("reset-history").addEventListener("click", () => clearWinnersHistory(exclude));
   get("clear-winners").addEventListener("click", () => clearWinnersHistory(exclude));
+  get("export-winners").addEventListener("click", exportWinners);
+  get("export-history").addEventListener("click", exportWinners);
   get("import").addEventListener("click", () => fileInput.click());
   fileInput.addEventListener("change", async () => {
     const selected = fileInput.files[0];
@@ -557,7 +586,7 @@
         ({ people, history } = latest.state);
         exclude.checked = latest.state.exclude;
       }
-      const entry = { personId: winner.id, name: winner.name };
+      const entry = { personId: winner.id, name: winner.name, wonAt: new Date().toLocaleString("vi-VN") };
       history.push(entry);
       writeStore({ ...latest.state, people, history, exclude: exclude.checked });
       setResult(entry);
